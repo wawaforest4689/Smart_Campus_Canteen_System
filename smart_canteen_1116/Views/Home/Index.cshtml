@@ -1,0 +1,1088 @@
+﻿<!-- 四个上传区域容器 -->
+<div class="row mb-5">
+    <!-- 窗口数据上传 -->
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="feature-card h-100">
+            <div class="d-flex align-items-center mb-3">
+                <i class="fas fa-store fa-2x text-primary me-3"></i>
+                <h4 class="mb-0">窗口数据上传</h4>
+            </div>
+
+            @if (TempData["WindowSuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>@TempData["WindowSuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["WindowErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-circle me-2"></i>@TempData["WindowErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <form id="windowUploadForm" asp-action="UploadWindowExcel" asp-controller="Home" method="post" enctype="multipart/form-data">
+                <div class="upload-area window-upload" id="windowDropArea">
+                    <i class="fas fa-file-excel fa-3x text-success mb-3"></i>
+                    <h5>上传窗口数据</h5>
+                    <p class="small text-muted mb-3">.xlsx, .xls 格式</p>
+
+                    <input type="file" id="windowExcelFile" name="excelFile" accept=".xlsx,.xls" hidden>
+
+                    <button type="button" class="btn btn-outline-primary btn-sm mb-3" id="windowBrowseButton">
+                        <i class="fas fa-folder-open me-2"></i>选择文件
+                    </button>
+
+                    <div id="windowFileName" class="text-muted small"></div>
+
+                    <button type="submit" class="btn btn-primary btn-sm mt-3" id="windowUploadButton" disabled>
+                        <i class="fas fa-upload me-2"></i>上传窗口数据
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-3">
+                <small class="text-muted">Excel格式：窗口名称 | 位置 | 状态(1/0)</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- 菜品数据上传 -->
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="feature-card h-100">
+            <div class="d-flex align-items-center mb-3">
+                <i class="fas fa-utensils fa-2x text-success me-3"></i>
+                <h4 class="mb-0">菜品数据上传</h4>
+            </div>
+
+            @if (TempData["CuisineSuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>@TempData["CuisineSuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["CuisineErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-circle me-2"></i>@TempData["CuisineErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <form id="cuisineUploadForm" asp-action="UploadCuisineExcel" asp-controller="Home" method="post" enctype="multipart/form-data">
+                <div class="upload-area cuisine-upload" id="cuisineDropArea">
+                    <i class="fas fa-file-excel fa-3x text-warning mb-3"></i>
+                    <h5>上传菜品数据</h5>
+                    <p class="small text-muted mb-3">.xlsx, .xls 格式</p>
+
+                    <input type="file" id="cuisineExcelFile" name="excelFile" accept=".xlsx,.xls" hidden>
+
+                    <button type="button" class="btn btn-outline-success btn-sm mb-3" id="cuisineBrowseButton">
+                        <i class="fas fa-folder-open me-2"></i>选择文件
+                    </button>
+
+                    <div id="cuisineFileName" class="text-muted small"></div>
+
+                    <button type="submit" class="btn btn-success btn-sm mt-3" id="cuisineUploadButton" disabled>
+                        <i class="fas fa-upload me-2"></i>上传菜品数据
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-3">
+                <small class="text-muted">Excel格式：窗口ID | 菜品名 | 单价 | 销量 | 分类 | 成分 | 日期</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- 原材料数据上传 -->
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="feature-card h-100">
+            <div class="d-flex align-items-center mb-3">
+                <i class="fas fa-carrot fa-2x text-info me-3"></i>
+                <h4 class="mb-0">原材料数据上传</h4>
+            </div>
+
+            @if (TempData["IngredientSuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>@TempData["IngredientSuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["IngredientErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-circle me-2"></i>@TempData["IngredientErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <form id="ingredientUploadForm" asp-action="UploadIngredientExcel" asp-controller="Home" method="post" enctype="multipart/form-data">
+                <div class="upload-area ingredient-upload" id="ingredientDropArea">
+                    <i class="fas fa-file-excel fa-3x text-info mb-3"></i>
+                    <h5>上传原材料数据</h5>
+                    <p class="small text-muted mb-3">.xlsx, .xls 格式</p>
+
+                    <input type="file" id="ingredientExcelFile" name="excelFile" accept=".xlsx,.xls" hidden>
+
+                    <button type="button" class="btn btn-outline-info btn-sm mb-3" id="ingredientBrowseButton">
+                        <i class="fas fa-folder-open me-2"></i>选择文件
+                    </button>
+
+                    <div id="ingredientFileName" class="text-muted small"></div>
+
+                    <button type="submit" class="btn btn-info btn-sm mt-3" id="ingredientUploadButton" disabled>
+                        <i class="fas fa-upload me-2"></i>上传原材料数据
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-3">
+                <small class="text-muted">Excel格式：窗口ID | 原料名 | 单价 | 采购量 | 采购日期</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- 人流量数据上传 -->
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="feature-card h-100">
+            <div class="d-flex align-items-center mb-3">
+                <i class="fas fa-users fa-2x text-danger me-3"></i>
+                <h4 class="mb-0">人流量数据上传</h4>
+            </div>
+
+            @if (TempData["TrafficSuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>@TempData["TrafficSuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["TrafficErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-circle me-2"></i>@TempData["TrafficErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <form id="trafficUploadForm" asp-action="UploadTrafficExcel" asp-controller="Home" method="post" enctype="multipart/form-data">
+                <div class="upload-area traffic-upload" id="trafficDropArea">
+                    <i class="fas fa-file-excel fa-3x text-danger mb-3"></i>
+                    <h5>上传人流量数据</h5>
+                    <p class="small text-muted mb-3">.xlsx, .xls 格式</p>
+
+                    <input type="file" id="trafficExcelFile" name="excelFile" accept=".xlsx,.xls" hidden>
+
+                    <button type="button" class="btn btn-outline-danger btn-sm mb-3" id="trafficBrowseButton">
+                        <i class="fas fa-folder-open me-2"></i>选择文件
+                    </button>
+
+                    <div id="trafficFileName" class="text-muted small"></div>
+
+                    <button type="submit" class="btn btn-danger btn-sm mt-3" id="trafficUploadButton" disabled>
+                        <i class="fas fa-upload me-2"></i>上传人流量数据
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-3">
+                <small class="text-muted">Excel格式：窗口ID | 人流量 | 记录时间</small>
+            </div>
+        </div>
+    </div>
+    <!-- 可视化预测分析区域 -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="feature-card">
+                <h2 class="mb-4"><i class="fas fa-chart-line me-2 text-primary"></i>数据预测与可视化分析</h2>
+                <p class="text-muted mb-4">基于历史数据进行人流量与菜品销量预测，帮助优化运营决策</p>
+
+                <!-- 选项卡导航 -->
+                <ul class="nav nav-tabs mb-4" id="predictionTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="traffic-tab" data-bs-toggle="tab"
+                                data-bs-target="#traffic-prediction" type="button" role="tab">
+                            <i class="fas fa-users me-2"></i>人流量预测分析
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="cuisine-tab" data-bs-toggle="tab"
+                                data-bs-target="#cuisine-prediction" type="button" role="tab">
+                            <i class="fas fa-utensils me-2"></i>菜品销量预测分析
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- 选项卡内容 -->
+                <div class="tab-content" id="predictionTabContent">
+                    <!-- 人流量预测选项卡 -->
+                    <div class="tab-pane fade show active" id="traffic-prediction" role="tabpanel">
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <i class="fas fa-chart-area me-2 text-primary"></i>人流量趋势与预测
+                                        </h5>
+                                        <div class="mb-3">
+                                            <label class="form-label">选择窗口:</label>
+                                            <select id="trafficWindowSelect" class="form-select form-select-sm w-auto d-inline-block">
+                                                <option value="0">所有窗口</option>
+                                                <!-- 窗口选项将通过JavaScript动态加载 -->
+                                            </select>
+
+                                            <label class="form-label ms-3">时间范围:</label>
+                                            <select id="trafficTimeRange" class="form-select form-select-sm w-auto d-inline-block">
+                                                <option value="7">最近7天</option>
+                                                <option value="30">最近30天</option>
+                                                <option value="90">最近90天</option>
+                                            </select>
+
+                                            <button id="refreshTrafficChart" class="btn btn-sm btn-outline-primary ms-3">
+                                                <i class="fas fa-sync-alt me-1"></i>刷新
+                                            </button>
+                                        </div>
+
+                                        <div class="chart-container" style="position: relative; height: 400px;">
+                                            <canvas id="trafficPredictionChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <i class="fas fa-info-circle me-2 text-info"></i>预测结果摘要
+                                        </h5>
+                                        <div id="trafficPredictionSummary">
+                                            <!-- 预测摘要将通过JavaScript动态加载 -->
+                                            <div class="text-center py-5">
+                                                <i class="fas fa-chart-bar fa-3x text-muted mb-3"></i>
+                                                <p class="text-muted">点击"生成预测"查看分析结果</p>
+                                            </div>
+                                        </div>
+
+                                        <hr class="my-3">
+
+                                        <h6 class="card-subtitle mb-2 text-muted">📊 关键指标</h6>
+                                        <div class="row text-center">
+                                            <div class="col-6 mb-3">
+                                                <div class="p-2 bg-light rounded">
+                                                    <small class="text-muted d-block">平均人流量</small>
+                                                    <span id="avgTraffic" class="h5">--</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-6 mb-3">
+                                                <div class="p-2 bg-light rounded">
+                                                    <small class="text-muted d-block">预测人流量</small>
+                                                    <span id="predictedTraffic" class="h5">--</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="p-2 bg-light rounded">
+                                                    <small class="text-muted d-block">高峰时段</small>
+                                                    <span id="peakHour" class="h5">--</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="p-2 bg-light rounded">
+                                                    <small class="text-muted d-block">推荐窗口数</small>
+                                                    <span id="recommendedWindows" class="h5">--</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-grid gap-2 mt-4">
+                                            <button id="generateTrafficPrediction" class="btn btn-primary">
+                                                <i class="fas fa-bolt me-2"></i>生成人流量预测
+                                            </button>
+                                            <button id="exportTrafficReport" class="btn btn-outline-secondary btn-sm">
+                                                <i class="fas fa-download me-2"></i>导出预测报告
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 菜品销量预测选项卡 -->
+                    <div class="tab-pane fade" id="cuisine-prediction" role="tabpanel">
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <i class="fas fa-chart-pie me-2 text-success"></i>菜品销量趋势与预测
+                                        </h5>
+                                        <div class="mb-3">
+                                            <label class="form-label">菜品分类:</label>
+                                            <select id="cuisineCategorySelect" class="form-select form-select-sm w-auto d-inline-block">
+                                                <option value="all">全部分类</option>
+                                                <option value="主食">主食</option>
+                                                <option value="副食">副食</option>
+                                                <option value="饮品">饮品</option>
+                                                <option value="小吃">小吃</option>
+                                            </select>
+
+                                            <label class="form-label ms-3">预测天数:</label>
+                                            <select id="predictionDays" class="form-select form-select-sm w-auto d-inline-block">
+                                                <option value="3">未来3天</option>
+                                                <option value="7" selected>未来7天</option>
+                                                <option value="14">未来14天</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <div class="chart-container" style="position: relative; height: 350px;">
+                                                    <canvas id="cuisineSalesChart"></canvas>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="chart-container" style="position: relative; height: 350px;">
+                                                    <canvas id="cuisineCategoryChart"></canvas>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mt-3">
+                                            <h6 class="card-subtitle mb-2">热门菜品排行</h6>
+                                            <div id="topCuisinesList" class="list-group">
+                                                <!-- 热门菜品将通过JavaScript动态加载 -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <i class="fas fa-lightbulb me-2 text-warning"></i>智能建议
+                                        </h5>
+
+                                        <div class="mb-4">
+                                            <h6 class="card-subtitle mb-2 text-muted">📈 销售预测</h6>
+                                            <div id="salesPredictionDetails">
+                                                <!-- 销售预测详情将通过JavaScript动态加载 -->
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <h6 class="card-subtitle mb-2 text-muted">🛒 采购建议</h6>
+                                            <div id="purchaseSuggestions" class="small">
+                                                <!-- 采购建议将通过JavaScript动态加载 -->
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <h6 class="card-subtitle mb-2 text-muted">💰 收益预测</h6>
+                                            <div class="p-3 bg-light rounded">
+                                                <div class="d-flex justify-content-between mb-2">
+                                                    <span>预计总收入:</span>
+                                                    <strong id="predictedRevenue" class="text-success">--</strong>
+                                                </div>
+                                                <div class="d-flex justify-content-between mb-2">
+                                                    <span>预计成本:</span>
+                                                    <strong id="predictedCost" class="text-danger">--</strong>
+                                                </div>
+                                                <hr class="my-2">
+                                                <div class="d-flex justify-content-between">
+                                                    <span>预计利润:</span>
+                                                    <strong id="predictedProfit" class="text-primary">--</strong>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-grid gap-2">
+                                            <button id="generateCuisinePrediction" class="btn btn-success">
+                                                <i class="fas fa-seedling me-2"></i>生成菜品销量预测
+                                            </button>
+                                            <button id="optimizeMenu" class="btn btn-outline-success btn-sm">
+                                                <i class="fas fa-magic me-2"></i>智能优化菜单
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 在预测选项卡导航中添加Python预测 -->
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="python-tab" data-bs-toggle="tab"
+                data-bs-target="#python-prediction" type="button" role="tab">
+            <i class="fas fa-robot me-2"></i>Python机器学习预测
+        </button>
+    </li>
+
+    <!-- 在选项卡内容中添加Python预测面板 -->
+    <div class="tab-pane fade" id="python-prediction" role="tabpanel">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-brain me-2 text-warning"></i>机器学习预测结果
+                        </h5>
+
+                        @if (TempData["PythonSuccessMessage"] != null)
+                        {
+                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                <i class="fas fa-check-circle me-2"></i>@TempData["PythonSuccessMessage"]
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        }
+
+                        @if (TempData["PythonErrorMessage"] != null)
+                        {
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <i class="fas fa-exclamation-circle me-2"></i>@TempData["PythonErrorMessage"]
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        }
+
+                        @if (TempData["PythonPredictionResult"] != null)
+                        {
+                            <div class="prediction-result p-3 mb-3 rounded">
+                                <pre style="white-space: pre-wrap; color: white; margin: 0; font-size: 0.9rem;">@TempData["PythonPredictionResult"]</pre>
+                            </div>
+                        }
+
+                        <!-- 图片展示区域 -->
+                        <div class="row mt-3">
+                            <div class="col-md-6 mb-3">
+                                <div class="card">
+                                    <div class="card-header bg-light">
+                                        <h6 class="mb-0">模型性能对比</h6>
+                                    </div>
+                                    <div class="card-body text-center">
+                                        <img id="modelComparisonImg" src="~/images/predictions/模型性能对比.png"
+                                             class="img-fluid rounded"
+                                             style="max-height: 250px;"
+                                             onerror="this.src='https://via.placeholder.com/400x250?text=图片生成中'"
+                                             alt="模型性能对比">
+                                        <small class="text-muted d-block mt-2">各模型预测精度对比</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="card">
+                                    <div class="card-header bg-light">
+                                        <h6 class="mb-0">未来7天销量预测</h6>
+                                    </div>
+                                    <div class="card-body text-center">
+                                        <img id="futurePredictionImg" src="~/images/predictions/未来7天销量预测.png"
+                                             class="img-fluid rounded"
+                                             style="max-height: 250px;"
+                                             onerror="this.src='https://via.placeholder.com/400x250?text=图片生成中'"
+                                             alt="未来销量预测">
+                                        <small class="text-muted d-block mt-2">各窗口未来7天销量趋势</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-cogs me-2 text-primary"></i>预测控制面板
+                        </h5>
+
+                        <div class="mb-4">
+                            <h6 class="card-subtitle mb-2 text-muted">⚙️ 预测配置</h6>
+                            <div class="mb-3">
+                                <label class="form-label">预测天数</label>
+                                <select id="predictionDays" class="form-select">
+                                    <option value="7" selected>未来7天</option>
+                                    <option value="14">未来14天</option>
+                                    <option value="30">未来30天</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">预测模型</label>
+                                <select id="predictionModel" class="form-select">
+                                    <option value="xgb">XGBoost (推荐)</option>
+                                    <option value="lgb">LightGBM</option>
+                                    <option value="rf">随机森林</option>
+                                    <option value="ensemble">集成学习</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">置信度水平</label>
+                                <select id="confidenceLevel" class="form-select">
+                                    <option value="95">95%</option>
+                                    <option value="90" selected>90%</option>
+                                    <option value="80">80%</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <h6 class="card-subtitle mb-2 text-muted">📊 数据范围</h6>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="useHistoricalData" checked>
+                                <label class="form-check-label" for="useHistoricalData">
+                                    使用历史数据
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="includeTrend" checked>
+                                <label class="form-check-label" for="includeTrend">
+                                    包含趋势分析
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="generateReport">
+                                <label class="form-check-label" for="generateReport">
+                                    生成详细报告
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <form id="pythonPredictionForm" asp-action="RunPythonPrediction" asp-controller="Home" method="post">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-warning btn-lg">
+                                    <i class="fas fa-play-circle me-2"></i>运行Python机器学习预测
+                                </button>
+                            </form>
+
+                            <div class="btn-group mt-2">
+                                <button id="downloadPythonReport" class="btn btn-outline-secondary btn-sm">
+                                    <i class="fas fa-download me-2"></i>下载预测报告
+                                </button>
+                                <button id="clearPythonResults" class="btn btn-outline-danger btn-sm">
+                                    <i class="fas fa-trash me-2"></i>清空结果
+                                </button>
+                            </div>
+                        </div>
+
+                        <hr class="my-3">
+
+                        <div class="small text-muted">
+                            <h6><i class="fas fa-info-circle me-2"></i>功能说明</h6>
+                            <ul class="mb-0">
+                                <li>使用XGBoost/LightGBM进行时间序列预测</li>
+                                <li>自动生成可视化图表和详细报告</li>
+                                <li>支持置信区间和误差分析</li>
+                                <li>可导出Excel格式的预测结果</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        // 等待页面加载完成
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // ========================
+            // 窗口数据上传处理
+            // ========================
+            const windowBrowseBtn = document.getElementById('windowBrowseButton');
+            const windowFileInput = document.getElementById('windowExcelFile');
+            const windowFileName = document.getElementById('windowFileName');
+            const windowUploadBtn = document.getElementById('windowUploadButton');
+            const windowForm = document.getElementById('windowUploadForm');
+
+            if (windowBrowseBtn && windowFileInput) {
+                windowBrowseBtn.addEventListener('click', function () {
+                    windowFileInput.click();
+                });
+
+                windowFileInput.addEventListener('change', function (e) {
+                    if (e.target.files.length > 0) {
+                        const fileName = e.target.files[0].name;
+                        windowFileName.textContent = `已选择: ${fileName}`;
+                        windowUploadBtn.disabled = false;
+                    } else {
+                        windowFileName.textContent = '';
+                        windowUploadBtn.disabled = true;
+                    }
+                });
+            }
+
+            // 窗口表单提交处理
+            if (windowForm) {
+                windowForm.addEventListener('submit', function (e) {
+                    const fileInput = windowFileInput;
+                    if (!fileInput || fileInput.files.length === 0) {
+                        e.preventDefault();
+                        alert('请先选择文件！');
+                        return false;
+                    }
+
+                    // 显示加载状态
+                    windowUploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>上传中...';
+                    windowUploadBtn.disabled = true;
+                    return true;
+                });
+            }
+
+            // ========================
+            // 菜品数据上传处理
+            // ========================
+            const cuisineBrowseBtn = document.getElementById('cuisineBrowseButton');
+            const cuisineFileInput = document.getElementById('cuisineExcelFile');
+            const cuisineFileName = document.getElementById('cuisineFileName');
+            const cuisineUploadBtn = document.getElementById('cuisineUploadButton');
+            const cuisineForm = document.getElementById('cuisineUploadForm');
+
+            if (cuisineBrowseBtn && cuisineFileInput) {
+                cuisineBrowseBtn.addEventListener('click', function () {
+                    cuisineFileInput.click();
+                });
+
+                cuisineFileInput.addEventListener('change', function (e) {
+                    if (e.target.files.length > 0) {
+                        const fileName = e.target.files[0].name;
+                        cuisineFileName.textContent = `已选择: ${fileName}`;
+                        cuisineUploadBtn.disabled = false;
+                    } else {
+                        cuisineFileName.textContent = '';
+                        cuisineUploadBtn.disabled = true;
+                    }
+                });
+            }
+
+            // 菜品表单提交处理
+            if (cuisineForm) {
+                cuisineForm.addEventListener('submit', function (e) {
+                    const fileInput = cuisineFileInput;
+                    if (!fileInput || fileInput.files.length === 0) {
+                        e.preventDefault();
+                        alert('请先选择文件！');
+                        return false;
+                    }
+
+                    cuisineUploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>上传中...';
+                    cuisineUploadBtn.disabled = true;
+                    return true;
+                });
+            }
+
+            // ========================
+            // 原材料数据上传处理
+            // ========================
+            const ingredientBrowseBtn = document.getElementById('ingredientBrowseButton');
+            const ingredientFileInput = document.getElementById('ingredientExcelFile');
+            const ingredientFileName = document.getElementById('ingredientFileName');
+            const ingredientUploadBtn = document.getElementById('ingredientUploadButton');
+            const ingredientForm = document.getElementById('ingredientUploadForm');
+
+            if (ingredientBrowseBtn && ingredientFileInput) {
+                ingredientBrowseBtn.addEventListener('click', function () {
+                    ingredientFileInput.click();
+                });
+
+                ingredientFileInput.addEventListener('change', function (e) {
+                    if (e.target.files.length > 0) {
+                        const fileName = e.target.files[0].name;
+                        ingredientFileName.textContent = `已选择: ${fileName}`;
+                        ingredientUploadBtn.disabled = false;
+                    } else {
+                        ingredientFileName.textContent = '';
+                        ingredientUploadBtn.disabled = true;
+                    }
+                });
+            }
+
+            // 原材料表单提交处理
+            if (ingredientForm) {
+                ingredientForm.addEventListener('submit', function (e) {
+                    const fileInput = ingredientFileInput;
+                    if (!fileInput || fileInput.files.length === 0) {
+                        e.preventDefault();
+                        alert('请先选择文件！');
+                        return false;
+                    }
+
+                    ingredientUploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>上传中...';
+                    ingredientUploadBtn.disabled = true;
+                    return true;
+                });
+            }
+
+            // ========================
+            // 人流量数据上传处理
+            // ========================
+            const trafficBrowseBtn = document.getElementById('trafficBrowseButton');
+            const trafficFileInput = document.getElementById('trafficExcelFile');
+            const trafficFileName = document.getElementById('trafficFileName');
+            const trafficUploadBtn = document.getElementById('trafficUploadButton');
+            const trafficForm = document.getElementById('trafficUploadForm');
+
+            if (trafficBrowseBtn && trafficFileInput) {
+                trafficBrowseBtn.addEventListener('click', function () {
+                    trafficFileInput.click();
+                });
+
+                trafficFileInput.addEventListener('change', function (e) {
+                    if (e.target.files.length > 0) {
+                        const fileName = e.target.files[0].name;
+                        trafficFileName.textContent = `已选择: ${fileName}`;
+                        trafficUploadBtn.disabled = false;
+                    } else {
+                        trafficFileName.textContent = '';
+                        trafficUploadBtn.disabled = true;
+                    }
+                });
+            }
+
+            // 人流量表单提交处理
+            if (trafficForm) {
+                trafficForm.addEventListener('submit', function (e) {
+                    const fileInput = trafficFileInput;
+                    if (!fileInput || fileInput.files.length === 0) {
+                        e.preventDefault();
+                        alert('请先选择文件！');
+                        return false;
+                    }
+
+                    trafficUploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>上传中...';
+                    trafficUploadBtn.disabled = true;
+                    return true;
+                });
+            }
+
+            // ========================
+            // 拖放上传功能（可选）
+            // ========================
+            const dropAreas = document.querySelectorAll('.upload-area');
+
+            dropAreas.forEach(area => {
+                // 阻止默认拖放行为
+                area.addEventListener('dragover', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    this.classList.add('dragover');
+                });
+
+                area.addEventListener('dragleave', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    this.classList.remove('dragover');
+                });
+
+                area.addEventListener('drop', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    this.classList.remove('dragover');
+
+                    const files = e.dataTransfer.files;
+                    if (files.length > 0) {
+                        // 根据区域找到对应的文件输入框
+                        const areaId = this.id;
+                        let fileInput, fileNameDisplay, uploadBtn;
+
+                        switch (areaId) {
+                            case 'windowDropArea':
+                                fileInput = windowFileInput;
+                                fileNameDisplay = windowFileName;
+                                uploadBtn = windowUploadBtn;
+                                break;
+                            case 'cuisineDropArea':
+                                fileInput = cuisineFileInput;
+                                fileNameDisplay = cuisineFileName;
+                                uploadBtn = cuisineUploadBtn;
+                                break;
+                            case 'ingredientDropArea':
+                                fileInput = ingredientFileInput;
+                                fileNameDisplay = ingredientFileName;
+                                uploadBtn = ingredientUploadBtn;
+                                break;
+                            case 'trafficDropArea':
+                                fileInput = trafficFileInput;
+                                fileNameDisplay = trafficFileName;
+                                uploadBtn = trafficUploadBtn;
+                                break;
+                        }
+
+                        if (fileInput) {
+                            // 将文件设置到文件输入框
+                            fileInput.files = files;
+
+                            // 触发change事件
+                            const event = new Event('change');
+                            fileInput.dispatchEvent(event);
+
+                            // 显示文件名
+                            if (fileNameDisplay) {
+                                fileNameDisplay.textContent = `已选择: ${files[0].name}`;
+                            }
+
+                            // 启用上传按钮
+                            if (uploadBtn) {
+                                uploadBtn.disabled = false;
+                            }
+                        }
+                    }
+                });
+            });
+
+            // ========================
+            // 预测分析按钮处理
+            // ========================
+            const generateTrafficBtn = document.getElementById('generateTrafficPrediction');
+            const generateCuisineBtn = document.getElementById('generateCuisinePrediction');
+
+            if (generateTrafficBtn) {
+                generateTrafficBtn.addEventListener('click', function () {
+                    // 这里应该调用后端的预测API
+                    // 暂时使用模拟数据
+                    simulateTrafficPrediction();
+                });
+            }
+
+            if (generateCuisineBtn) {
+                generateCuisineBtn.addEventListener('click', function () {
+                    // 这里应该调用后端的预测API
+                    // 暂时使用模拟数据
+                    simulateCuisinePrediction();
+                });
+            }
+
+            // ========================
+            // 模拟预测函数（临时使用）
+            // ========================
+            function simulateTrafficPrediction() {
+                const summaryDiv = document.getElementById('trafficPredictionSummary');
+                const avgTraffic = document.getElementById('avgTraffic');
+                const predictedTraffic = document.getElementById('predictedTraffic');
+                const peakHour = document.getElementById('peakHour');
+                const recommendedWindows = document.getElementById('recommendedWindows');
+
+                if (summaryDiv) {
+                    summaryDiv.innerHTML = `
+                            <div class="alert alert-info">
+                                <h6><i class="fas fa-chart-line me-2"></i>预测结果</h6>
+                                <p>根据历史数据分析，预测明日人流量趋势如下：</p>
+                                <ul class="mb-0">
+                                    <li>早餐时段 (7:00-9:00): 预计120-150人</li>
+                                    <li>午餐时段 (11:00-13:00): 预计300-350人（高峰）</li>
+                                    <li>晚餐时段 (17:00-19:00): 预计200-250人</li>
+                                </ul>
+                            </div>
+                        `;
+                }
+
+                if (avgTraffic) avgTraffic.textContent = '156';
+                if (predictedTraffic) predictedTraffic.textContent = '320';
+                if (peakHour) peakHour.textContent = '12:00';
+                if (recommendedWindows) recommendedWindows.textContent = '8个';
+
+                // 显示成功提示
+                showToast('info', '人流量预测完成！');
+            }
+
+            function simulateCuisinePrediction() {
+                const revenue = document.getElementById('predictedRevenue');
+                const cost = document.getElementById('predictedCost');
+                const profit = document.getElementById('predictedProfit');
+
+                if (revenue) revenue.textContent = '¥8,560';
+                if (cost) cost.textContent = '¥3,240';
+                if (profit) profit.textContent = '¥5,320';
+
+                // 显示成功提示
+                showToast('success', '菜品销量预测完成！');
+            }
+
+            // ========================
+            // 工具函数
+            // ========================
+            function showToast(type, message) {
+                // 创建Toast元素
+                const toastContainer = document.createElement('div');
+                toastContainer.className = 'toast-container position-fixed bottom-0 end-0 p-3';
+
+                const toastId = 'toast-' + Date.now();
+                const toastHtml = `
+                        <div id="${toastId}" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+                            <div class="toast-header ${type === 'success' ? 'bg-success text-white' : type === 'error' ? 'bg-danger text-white' : 'bg-info text-white'}">
+                                <strong class="me-auto">系统提示</strong>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+                            </div>
+                            <div class="toast-body">
+                                ${message}
+                            </div>
+                        </div>
+                    `;
+
+                toastContainer.innerHTML = toastHtml;
+                document.body.appendChild(toastContainer);
+
+                // 显示Toast
+                const toastElement = document.getElementById(toastId);
+                const toast = new bootstrap.Toast(toastElement);
+                toast.show();
+
+                // Toast消失后移除元素
+                toastElement.addEventListener('hidden.bs.toast', function () {
+                    toastContainer.remove();
+                });
+            }
+
+            // 自动关闭的警告框
+            setTimeout(function () {
+                const alerts = document.querySelectorAll('.alert');
+                alerts.forEach(function (alert) {
+                    const bsAlert = new bootstrap.Alert(alert);
+                    setTimeout(() => {
+                        bsAlert.close();
+                    }, 5000);
+                });
+            }, 3000);
+        });
+
+        // Python预测相关功能
+        const pythonPredictionForm = document.getElementById('pythonPredictionForm');
+        if (pythonPredictionForm) {
+            pythonPredictionForm.addEventListener('submit', function (e) {
+                const submitBtn = this.querySelector('button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>预测中...';
+                    submitBtn.disabled = true;
+
+                    // 显示加载动画
+                    showLoading('正在运行Python机器学习预测，请稍候...');
+                }
+            });
+        }
+
+        // 图片刷新功能
+        function refreshPredictionImages() {
+            const timestamp = new Date().getTime();
+            const images = [
+                document.getElementById('modelComparisonImg'),
+                document.getElementById('futurePredictionImg'),
+                document.getElementById('dishTrendsImg')
+            ];
+
+            images.forEach(img => {
+                if (img) {
+                    const src = img.src.split('?')[0];
+                    img.src = src + '?t=' + timestamp;
+                }
+            });
+        }
+
+        // 下载报告功能
+        const downloadPythonReportBtn = document.getElementById('downloadPythonReport');
+        if (downloadPythonReportBtn) {
+            downloadPythonReportBtn.addEventListener('click', function () {
+                // 这里可以调用后端API下载报告
+                window.location.href = '/Home/DownloadPythonReport';
+            });
+        }
+
+        // 清空结果功能
+        const clearPythonResultsBtn = document.getElementById('clearPythonResults');
+        if (clearPythonResultsBtn) {
+            clearPythonResultsBtn.addEventListener('click', function () {
+                if (confirm('确定要清空所有Python预测结果吗？')) {
+                    // 发送清空请求
+                    fetch('/Home/ClearPythonResults', {
+                        method: 'POST',
+                        headers: {
+                            'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                        }
+                    }).then(() => {
+                        location.reload();
+                    });
+                }
+            });
+        }
+
+        // 自动刷新图片（每30秒一次）
+        setInterval(refreshPredictionImages, 30000);
+
+
+    </script>
+
+    <style>
+        /* 添加拖放区域的视觉反馈 */
+        .upload-area {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px dashed #dee2e6;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+            .upload-area:hover {
+                border-color: #0d6efd;
+                background-color: rgba(13, 110, 253, 0.05);
+            }
+
+            .upload-area.dragover {
+                border-color: #0d6efd;
+                background-color: rgba(13, 110, 253, 0.1);
+                transform: scale(1.02);
+            }
+
+        /* 窗口数据特定样式 */
+        .window-upload:hover {
+            border-color: #0d6efd;
+            background-color: rgba(13, 110, 253, 0.05);
+        }
+
+        /* 菜品数据特定样式 */
+        .cuisine-upload:hover {
+            border-color: #198754;
+            background-color: rgba(25, 135, 84, 0.05);
+        }
+
+        /* 原材料数据特定样式 */
+        .ingredient-upload:hover {
+            border-color: #0dcaf0;
+            background-color: rgba(13, 202, 240, 0.05);
+        }
+
+        /* 人流量数据特定样式 */
+        .traffic-upload:hover {
+            border-color: #dc3545;
+            background-color: rgba(220, 53, 69, 0.05);
+        }
+
+        /* 禁用按钮样式 */
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
+}
+
+
